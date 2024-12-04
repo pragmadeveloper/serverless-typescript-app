@@ -11,9 +11,6 @@ provider:
     STAGE: ${param:stage, 'dev'}
     REGION: us-east-1
 
-plugins:
-  - serverless-offline
-
 package:
   exclude:
     - src/**/*.ts

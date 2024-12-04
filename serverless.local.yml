@@ -1,0 +1,27 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: jemgdev
+service: serverless-typescript-posts-application
+frameworkVersion: "4"
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-1
+  environment:
+    STAGE: ${param:stage, 'dev'}
+    REGION: us-east-1
+
+plugins:
+  - serverless-offline
+
+package:
+  exclude:
+    - src/**/*.ts
+
+functions:
+  get-users:
+    handler: src/handlers/get-users.handler
+    events:
+      - http:
+          path: get-users
+          method: get

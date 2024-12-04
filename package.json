@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "serverless offline --param='stage=dev' --verbose",
+    "dev": "serverless offline --config serverless.local.yml --param='stage=dev' --verbose",
     "build": "tsc",
     "deploy": "powershell -ExecutionPolicy Bypass -File ./script.ps1",
     "test": "jest test --no-cache --coverage --runInBand"
