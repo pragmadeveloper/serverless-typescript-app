@@ -50,6 +50,7 @@ install_deploy:
     - aws sts get-caller-identity
     - echo "Installing Serverless Framework..."
     - npm install -g serverless
+    - npm install
     - serverless --version
     - serverless deploy --param="stage=$STAGE" --verbose
   only:
