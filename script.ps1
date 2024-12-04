@@ -1,2 +1,2 @@
 Write-Output "Deploying serverless..."
-serverless deploy --param="stage=dev" --verbose
+serverless deploy --param stage=dev --verbose
