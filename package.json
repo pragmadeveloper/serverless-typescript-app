@@ -1,5 +1,5 @@
 {
-  "name": "serverless-typescript-template",
+  "name": "serverless-typescript-posts-application",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
