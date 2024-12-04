@@ -17,7 +17,7 @@ package:
 
 resources:
   Resources:
-    MyS3Bucket:
+    PostsReportsBucket:
       Type: AWS::S3::Bucket
       Properties:
         BucketName: posts-reports
@@ -51,9 +51,9 @@ resources:
           - AttributeName: postIdentification
             AttributeType: S
         KeySchema:
-          - AttributeName: uuid
+          - AttributeName: documentTypeAndNumber
             KeyType: HASH
-          - AttributeName: documentNumber
+          - AttributeName: postIdentification
             KeyType: RANGE
         ProvisionedThroughput:
           ReadCapacityUnits: 1
