@@ -1,3 +1,5 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: jemgdev
 service: serverless-typescript-posts-application
 frameworkVersion: "4"
 
