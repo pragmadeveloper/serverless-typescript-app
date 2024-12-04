@@ -21,7 +21,6 @@ resources:
       Type: AWS::S3::Bucket
       Properties:
         BucketName: posts-reports
-        AccessControl: PublicRead
 
     UsersDynamoTable:
       Type: AWS::DynamoDB::Table
