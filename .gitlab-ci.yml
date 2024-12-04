@@ -18,23 +18,22 @@
 
 stages:
   - test
-  - install
   - deploy
 
 unit_tests:
   stage: test
   image: node:18
   script:
-    - npm run test # Asegúrate de que exista este script en package.json
+    - npm run test
   only:
-    - merge_requests # Ejecutar solo en Merge Requests
+    - merge_requests
   artifacts:
     paths:
-      - coverage/ # Si usas un generador de cobertura como Jest o Mocha
+      - coverage/
     expire_in: 1 week
 
-install_dependencies:
-  stage: install
+install_deploy:
+  stage: deploy
   image: node:18
   before_script:
     - apt-get update
@@ -45,20 +44,13 @@ install_dependencies:
     - unzip awscliv2.zip
     - ./aws/install
     - aws --version
-    - echo "Installing Serverless Framework..."
-    - npm install -g serverless
-    - serverless --version
-  only:
-    - main
-
-deploy_to_aws:
-  stage: deploy
-  image: node:18
-  script:
     - aws configure set aws_access_key_id $AWS_ACCESS_KEY_ID
     - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
     - aws configure set default.region $AWS_REGION
     - aws sts get-caller-identity
+    - echo "Installing Serverless Framework..."
+    - npm install -g serverless
+    - serverless --version
     - serverless login --access-key $SERVERLESS_ACCESS_KEY
     - serverless deploy --param="stage=$STAGE" --verbose
   only:
