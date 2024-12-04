@@ -45,7 +45,7 @@ deploy_to_aws:
     - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
     - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
     - export AWS_DEFAULT_REGION=$AWS_REGION
-    - npx serverless deploy --param="stage=$STAGE" --verbose
+    - npx serverless deploy --param stage=$STAGE --verbose
   only:
     - main # Solo se ejecuta en la rama principal, después de un merge
   environment:
