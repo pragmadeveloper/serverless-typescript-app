@@ -51,7 +51,6 @@ install_deploy:
     - echo "Installing Serverless Framework..."
     - npm install -g serverless
     - serverless --version
-    - serverless login --access-key $SERVERLESS_ACCESS_KEY
     - serverless deploy --param="stage=$STAGE" --verbose
   only:
     - main
