@@ -6,7 +6,7 @@ provider:
   runtime: nodejs18.x
   region: us-east-1
   environment:
-    STAGE: ${param:stage}
+    STAGE: ${param:stage, 'dev'}
     REGION: us-east-1
 
 plugins:
