@@ -23,8 +23,8 @@ stages:
 before_script:
   - npm install -g serverless
   - npm install
-  - serverless config credentials --provider aws --key $AWS_ACCESS_KEY_ID --secret $AWS_SECRET_ACCESS_KEY
-  - serverless config credentials --provider serverless --key $SERVERLESS_ACCESS_KEY
+  - serverless --provider aws --key $AWS_ACCESS_KEY_ID --secret $AWS_SECRET_ACCESS_KEY
+  - serverless --provider serverless --key $SERVERLESS_ACCESS_KEY
 
 unit_tests:
   stage: test
