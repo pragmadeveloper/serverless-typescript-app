@@ -16,12 +16,34 @@
 # This specific template is located at:
 # https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
 
-stages:          # List of stages for jobs, and their order of execution
+stages:
   - test
+  - deploy
 
-unit-test-job:   # This job runs in the test stage.
-  stage: test    # It only starts when the job in the build stage completes successfully.
+before_script:
+  - npm install -g serverless
+
+unit_tests:
+  stage: test
+  image: node:18
   script:
-    - echo "Running unit tests... This will take about 60 seconds."
-    - sleep 60
-    - echo "Code coverage is 90%"
+    - npm run test # Asegúrate de que exista este script en package.json
+  only:
+    - merge_requests # Ejecutar solo en Merge Requests
+  artifacts:
+    paths:
+      - coverage/ # Si usas un generador de cobertura como Jest o Mocha
+    expire_in: 1 week
+
+deploy_to_aws:
+  stage: deploy
+  image: node:18
+  script:
+    - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+    - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+    - export AWS_DEFAULT_REGION=$AWS_REGION
+    - npx serverless deploy --param="$STAGE" --verbose
+  only:
+    - main # Solo se ejecuta en la rama principal, después de un merge
+  environment:
+    name: production
