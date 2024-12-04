@@ -15,6 +15,50 @@ package:
   exclude:
     - src/**/*.ts
 
+resources:
+  Resources:
+    MyS3Bucket:
+      Type: AWS::S3::Bucket
+      Properties:
+        BucketName: posts-reports
+        AccessControl: PublicRead
+
+    UsersDynamoTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: users-dynamo-table
+        AttributeDefinitions:
+          - AttributeName: documentType
+            AttributeType: S
+          - AttributeName: documentNumber
+            AttributeType: S
+        KeySchema:
+          - AttributeName: documentType
+            KeyType: HASH
+          - AttributeName: documentNumber
+            KeyType: RANGE
+        ProvisionedThroughput:
+          ReadCapacityUnits: 1
+          WriteCapacityUnits: 1
+    
+    PostsDynamoTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: posts-dynamo-table
+        AttributeDefinitions:
+          - AttributeName: documentTypeAndNumber
+            AttributeType: S
+          - AttributeName: postIdentification
+            AttributeType: S
+        KeySchema:
+          - AttributeName: uuid
+            KeyType: HASH
+          - AttributeName: documentNumber
+            KeyType: RANGE
+        ProvisionedThroughput:
+          ReadCapacityUnits: 1
+          WriteCapacityUnits: 1
+
 functions:
   get-users:
     handler: src/handlers/get-users.handler
