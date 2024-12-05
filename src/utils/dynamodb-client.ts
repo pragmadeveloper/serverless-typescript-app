@@ -11,7 +11,7 @@ export const dynamoClient = DynamoDBDocumentClient.from(dynamoDBClient, {
     removeUndefinedValues: true
   },
   unmarshallOptions: {
-    convertWithoutMapWrapper: false,
+    convertWithoutMapWrapper: true,
     wrapNumbers: false
   }
 })
