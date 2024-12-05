@@ -36,6 +36,6 @@ install_deploy:
     - npm install -g serverless
     - serverless --version
     - npm install
-    - serverless deploy --param="stage=$STAGE" --verbose
+    - serverless deploy --param="stage=$STAGE" --param="region=$AWS_REGION" --param="account=$AWS_ACCOUNT" --verbose
   only:
     - main
