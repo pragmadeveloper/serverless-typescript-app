@@ -9,7 +9,7 @@ provider:
   region: us-east-1
   environment:
     STAGE: ${param:stage, 'dev'}
-    REGION: us-east-1
+    REGION: ${param:region, 'us-east-1'}
 
 package:
   exclude:
@@ -58,9 +58,35 @@ resources:
           ReadCapacityUnits: 1
           WriteCapacityUnits: 1
 
+    GetUsersRole:
+      Type: AWS::IAM::Role
+      Properties:
+        RoleName: GetUsersRole
+        AssumeRolePolicyDocument:
+          Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Principal:
+                Service: lambda.amazonaws.com
+              Action: 
+                - sts:AssumeRole
+        ManagedPolicyArns:
+          - arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole
+        Policies:
+          - PolicyName: GetUsersPolicy
+            PolicyDocument:
+              Version: '2012-10-17'
+              Statement:
+                - Effect: Allow
+                  Action:
+                    - dynamodb:Scan
+                  Resource:
+                    - arn:aws:dynamodb:${param:region}:${param:account}:table/users-dynamo-table
+
 functions:
   get-users:
     handler: src/handlers/get-users.handler
+    role: GetUsersRole
     events:
       - http:
           path: get-users
