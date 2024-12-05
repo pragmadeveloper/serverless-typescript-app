@@ -15,7 +15,9 @@ export class UserDynamoDBRepository implements IUserRepository {
         return []
       }
 
-      return usersFound as unknown as UserModel[]
+      const users = usersFound.Items
+
+      return users as unknown as UserModel[]
     } catch (error) {
       console.log('getAllUsers error: ', error)
       throw new Error(Messages.SERVICE_UNAVAILABLE)

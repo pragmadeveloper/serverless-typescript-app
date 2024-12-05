@@ -11,6 +11,7 @@ unit_tests:
     - npm run test
   only:
     - merge_requests
+    - main
   artifacts:
     paths:
       - coverage/
@@ -38,4 +39,4 @@ install_deploy:
     - npm install
     - serverless deploy --param="stage=$STAGE" --param="region=$AWS_REGION" --param="account=$AWS_ACCOUNT" --verbose
   only:
-    - main
+    - merge_requests
