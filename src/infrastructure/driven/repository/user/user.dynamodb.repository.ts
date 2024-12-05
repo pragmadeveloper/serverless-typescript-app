@@ -1,4 +1,4 @@
-import { ScanCommand } from "@aws-sdk/client-dynamodb"
+import { ScanCommand } from "@aws-sdk/lib-dynamodb"
 import { Messages } from "../../../../constants/messages"
 import { UserModel } from "../../../../domain/models/user.model"
 import { dynamoClient } from "../../../../utils/dynamodb-client"
