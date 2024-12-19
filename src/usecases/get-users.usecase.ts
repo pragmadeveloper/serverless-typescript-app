@@ -6,10 +6,12 @@ export class GetUsersUseCase {
 
   async invoke () {
     try {
+
       const usersFound = await this.userRepository.getAllUsers()
       return usersFound
     } catch (error: any) {
       if (error.message === Messages.SERVICE_UNAVAILABLE) {
+        console.log(error.message);
         throw new Error(Messages.SERVICE_UNAVAILABLE)
       }
 

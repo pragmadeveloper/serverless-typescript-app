@@ -17,7 +17,6 @@ export const handler = async (event: APIGatewayProxyEventV2) => {
         statusCode: StatusCodes.SERVICE_NOT_AVAILABLE
       })
     }
-
     return responseMessage({
       statusCode: StatusCodes.UNCONTROLLER_ERROR
     })
