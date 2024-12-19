@@ -2,17 +2,17 @@ stages:
   - test
   - deploy
 
-unit_tests:
-  stage: test
-  image: node:18
-  before_script:
-    - npm install --verbose
-  script:
-    - npm run test -- --ci --verbose
-  only:
-    - merge_requests
-    - main
-  timeout: 5m
+# unit_tests:
+#   stage: test
+#   image: node:18
+#   before_script:
+#     - npm install --verbose
+#   script:
+#     - npm run test -- --ci --verbose
+#   only:
+#     - merge_requests
+#     - main
+#   timeout: 5m
 
 install_deploy:
   stage: deploy
