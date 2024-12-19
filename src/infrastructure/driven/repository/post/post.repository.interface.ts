@@ -2,6 +2,14 @@ import { PostModel } from "../../../../domain/models/post.model";
 
 
 export interface IpostRepository {
-    createPost(post:PostModel): Promise<PostModel>
+    createPost({
+        documentTypeAndNumber,
+        title,
+        description
+      }: {
+        documentTypeAndNumber: string
+        title: string
+        description: string
+      }): Promise<PostModel>
     getPostsByUser(userId: string): Promise<PostModel[]>
 }
