@@ -6,16 +6,17 @@ unit_tests:
   stage: test
   image: node:18
   before_script:
-    - npm install
+    - npm install --verbose
   script:
-    - npm run test
+    - npm run test -- --ci --verbose
   only:
     - merge_requests
     - main
+  timeout: 5m
 
 install_deploy:
   stage: deploy
-  image: node:18
+  image: serverless/serverless:latest
   before_script:
     - apt-get update
     - apt-get install -y unzip
@@ -29,10 +30,6 @@ install_deploy:
     - aws configure set aws_secret_access_key $AWS_SECRET_ACCESS_KEY
     - aws configure set default.region $AWS_REGION
     - aws sts get-caller-identity
-    - echo "Installing Serverless Framework..."
-    - npm install -g serverless
-    - serverless --version
-    - npm install
     - serverless deploy --param="stage=$STAGE" --param="region=$AWS_REGION" --param="account=$AWS_ACCOUNT" --verbose
   only:
     - merge_requests
