@@ -6,6 +6,7 @@ import { usersMock } from '../../../../mocks/user.model.mock';
 jest.mock("../../../../../src/utils/dynamodb-client")
 
 describe('UserMemoryRepository', () => {
+  
   it('Should return users', async () => {
     (dynamoClient.send as jest.Mock).mockResolvedValueOnce({
       Items: usersMock,
