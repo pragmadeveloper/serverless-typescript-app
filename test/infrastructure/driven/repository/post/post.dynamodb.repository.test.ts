@@ -5,19 +5,20 @@ import { postsMock } from '../../../../mocks/post.model.mock';
 
 jest.mock("../../../../../src/utils/dynamodb-client")
 
-describe('UserMemoryRepository', () => {
+describe('PostDynamoDBRepository', () => {
   
-  it('Should return a posts', async () => {
+  it('Should return posts', async () => {
     (dynamoClient.send as jest.Mock).mockResolvedValueOnce({Items: postsMock});
     const postMemoryRepository = new PostDynamoDBRepository()
     const postsFound = await postMemoryRepository.getPostsByUser(postsMock[0].documentTypeAndNumber)
-    expect(postsFound[0].documentTypeAndNumber).toStrictEqual(postsFound[0].documentTypeAndNumber)
+    expect(postsFound[0].documentTypeAndNumber).toStrictEqual(postsMock[0].documentTypeAndNumber)
   })
 
   it('Should return an empty array', async () => {
     (dynamoClient.send as jest.Mock).mockResolvedValueOnce({Items: undefined});
     const postMemoryRepository = new PostDynamoDBRepository()
     const postsFound = await postMemoryRepository.getPostsByUser(postsMock[0].documentTypeAndNumber)
+    console.log(postsFound)
     expect(postsFound.length).toStrictEqual(0)
   })
 

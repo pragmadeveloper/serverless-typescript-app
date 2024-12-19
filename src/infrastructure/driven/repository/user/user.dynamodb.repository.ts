@@ -1,9 +1,8 @@
-import { ScanCommand } from "@aws-sdk/lib-dynamodb"
+import { ScanCommand, QueryCommand } from "@aws-sdk/lib-dynamodb"
 import { Messages } from "../../../../constants/messages"
 import { UserModel } from "../../../../domain/models/user.model"
 import { dynamoClient } from "../../../../utils/dynamodb-client"
 import { IUserRepository } from "./user.repository.interface"
-import { QueryCommand } from "@aws-sdk/client-dynamodb"
 
 export class UserDynamoDBRepository implements IUserRepository {
   
