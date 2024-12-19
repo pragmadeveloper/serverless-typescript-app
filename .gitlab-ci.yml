@@ -6,9 +6,9 @@ unit_tests:
   stage: test
   image: node:18
   before_script:
-    - npm install --verbose
+    - npm install
   script:
-    - npm run test -- --ci --verbose
+    - npm run test
   only:
     - merge_requests
     - main
