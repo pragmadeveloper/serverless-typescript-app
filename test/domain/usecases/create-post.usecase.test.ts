@@ -1,12 +1,12 @@
-import { Messages } from '../../src/constants/messages'
-import { PostMemoryRepository } from '../../src/infrastructure/driven/repository/post/post.memory.repository'
-import { postsMock } from '../mocks/post.model.mock'
-import { CreatePostUseCase } from '../../src/usecases/create-post.usecase'
+import { Messages } from '../../../src/constants/messages'
+import { PostDynamoDBRepository } from '../../../src/infrastructure/driven/repository/post/post.dynamo.repository'
+import { postsMock } from '../../mocks/post.model.mock'
+import { CreatePostUseCase } from '../../../src/domain/usecases/create-post.usercase'
 
 describe('CreatePostUseCase', () => {
-     let postRepository: PostMemoryRepository
+     let postRepository: PostDynamoDBRepository
      
-     beforeEach(() => {postRepository = new PostMemoryRepository()})
+     beforeEach(() => {postRepository = new PostDynamoDBRepository()})
 
     it('Should create a new post', async () => {
        jest.spyOn(postRepository, 'createPost').mockResolvedValue(postsMock[0])

@@ -38,10 +38,12 @@ export class PostDynamoDBRepository implements IpostRepository {
           ExpressionAttributeValues: {':documentTypeAndNumber': { S: documentTypeAndNumber }}
       };
         const Items  = await dynamoClient.send(new QueryCommand(params));
-        if (Items.Items?.length===0) {
+        if (
+          !Items.Items
+        ) {
           return [];
         }
-        return Items as unknown as PostModel[];
+        return Items.Items as unknown as PostModel[];
       }catch(error){
         console.log("get posts error: ", error);
         throw new Error(Messages.SERVICE_UNAVAILABLE);

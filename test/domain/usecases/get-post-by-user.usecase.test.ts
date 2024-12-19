@@ -1,12 +1,12 @@
-import { Messages } from '../../src/constants/messages'
-import { PostMemoryRepository } from '../../src/infrastructure/driven/repository/post/post.memory.repository'
-import { GetPostsByUser } from '../../src/usecases/get-posts-by-user.usecase'
-import { postsMock } from '../mocks/post.model.mock'
+import { Messages } from '../../../src/constants/messages'
+import { PostDynamoDBRepository } from '../../../src/infrastructure/driven/repository/post/post.dynamo.repository'
+import { GetPostsByUser } from '../../../src/domain/usecases/get-posts-by-user.usercase'
+import { postsMock } from '../../mocks/post.model.mock'
 
 describe('GetPostsByUserUseCase', () => {
-     let postRepository: PostMemoryRepository
+     let postRepository: PostDynamoDBRepository
      
-     beforeEach(() => {postRepository = new PostMemoryRepository()})
+     beforeEach(() => {postRepository = new PostDynamoDBRepository()})
 
     it('Should return a posts by user', async () => {
        jest.spyOn(postRepository, 'getPostsByUser').mockResolvedValue(postsMock)

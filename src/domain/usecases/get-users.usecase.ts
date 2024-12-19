@@ -1,3 +1,4 @@
+import { Messages } from '../../constants/messages'
 import { IUserRepository } from '../../infrastructure/driven/repository/user/user.repository.interface'
 
 export class GetUsersUseCase {
@@ -8,7 +9,11 @@ export class GetUsersUseCase {
       const usersFound = await this.userRepository.getAllUsers()
       return usersFound
     } catch (error: any) {
-      throw new Error(error.message)
+      if (error.message === Messages.SERVICE_UNAVAILABLE) {
+        throw new Error(Messages.SERVICE_UNAVAILABLE)
+      }
+
+      throw new Error(Messages.UNCONTROLLER_ERROR)
     }
   }
 }

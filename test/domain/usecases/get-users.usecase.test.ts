@@ -1,12 +1,12 @@
-import { Messages } from '../../src/constants/messages'
-import { UserMemoryRepository } from '../../src/infrastructure/driven/repository/user/user.memory.repository'
-import { GetUsersUseCase } from '../../src/usecases/get-users.usecase'
-import { usersMock } from '../mocks/user.model.mock'
+import { Messages } from '../../../src/constants/messages'
+import { UserDynamoDBRepository } from '../../../src/infrastructure/driven/repository/user/user.dynamodb.repository'
+import { GetUsersUseCase } from '../../../src/domain/usecases/get-users.usecase'
+import { usersMock } from '../../mocks/user.model.mock'
 
 describe('GetUsersUseCase', () => {
-  let userRepository: UserMemoryRepository
+  let userRepository: UserDynamoDBRepository
 
-  beforeEach(() => {userRepository = new UserMemoryRepository()})
+  beforeEach(() => {userRepository = new UserDynamoDBRepository()})
 
   it('Should return a valid user', async () => {
     jest.spyOn(userRepository, 'getAllUsers').mockResolvedValue(usersMock)
