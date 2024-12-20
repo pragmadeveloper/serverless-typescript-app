@@ -2,6 +2,8 @@ import { Messages } from "../../constants/messages"
 import { IpostRepository } from "../../infrastructure/driven/repository/post/post.repository.interface"
 import { ServiceUnavailableError } from "../../utils/service-unavailable-error"
 import { ValidationError } from "../../utils/validation-error"
+import { AndValidationContext } from "../validations/and-validation-context"
+import { UserIdValidationStrategy } from "../validations/strategies/user-id-validation.strategy"
 
 export class GetPostsByUser {
 
@@ -9,7 +11,14 @@ export class GetPostsByUser {
 
 	async invoke(userId: string) {
 		try {
-			if (!userId) {
+			const andValidationContext = new AndValidationContext<string>()
+
+			andValidationContext
+				.addStrategy(new UserIdValidationStrategy())
+			
+			const isValid = andValidationContext.validate(userId)
+
+			if (!isValid) {
 				throw new Error('Must specify userId')
 			}
 
