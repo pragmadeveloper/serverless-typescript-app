@@ -97,4 +97,18 @@ functions:
     events:
       - http:
           path: get-user-by-id
-          method: get        
+          method: get
+  create-post:
+    handler: src/handlers/create-post.handler
+    role: GetUsersRole
+    events:
+      - http:
+          path: create-post
+          method: post
+  get-posts-by-user:
+    handler: src/handlers/get-posts-by-user.handler
+    role: GetUsersRole
+    events:
+      - http:
+          path: get-post
+          method: get           

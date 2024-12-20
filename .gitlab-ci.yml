@@ -12,10 +12,7 @@ unit_tests:
   only:
     - merge_requests
     - main
-  artifacts:
-    paths:
-      - coverage/
-    expire_in: 1 week
+  timeout: 5m
 
 install_deploy:
   stage: deploy
