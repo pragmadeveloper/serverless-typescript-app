@@ -16,6 +16,14 @@ describe('CreatePostUseCase', () => {
       expect(newPost).toStrictEqual(postsMock[0])
    })
 
+   it('Should create a new post with DPI', async () => {
+      jest.spyOn(postRepository, 'createPost').mockResolvedValue(postsMock[1])
+      const createPostUseCase = new CreatePostUseCase(postRepository)
+      const newPost = await createPostUseCase.invoke(postsMock[1])
+      expect(newPost.documentTypeAndNumber.split('-')[1]).toHaveLength(8)
+      expect(newPost).toStrictEqual(postsMock[1])
+   })
+
    it('Should throw an validation error when no send required data', async () => {
       jest.spyOn(postRepository, 'createPost').mockResolvedValue(postsMock[0])
       const createPostUseCase = new CreatePostUseCase(postRepository)
@@ -24,6 +32,39 @@ describe('CreatePostUseCase', () => {
       await expect(createPostUseCase.invoke({
          description: 'test',
          documentTypeAndNumber: 'test'
+      })).rejects.toBeInstanceOf(ValidationError)
+   })
+
+   it('Should throw an validation error when document type is not DPI or PP', async () => {
+      jest.spyOn(postRepository, 'createPost').mockResolvedValue(postsMock[0])
+      const createPostUseCase = new CreatePostUseCase(postRepository)
+
+      await expect(createPostUseCase.invoke({
+         title: 'Test title',
+         description: 'test',
+         documentTypeAndNumber: 'DNI-893839904839'
+      })).rejects.toBeInstanceOf(ValidationError)
+   })
+
+   it('Should throw an validation error when DPI have lenght lower digits than 8', async () => {
+      jest.spyOn(postRepository, 'createPost').mockResolvedValue(postsMock[0])
+      const createPostUseCase = new CreatePostUseCase(postRepository)
+
+      await expect(createPostUseCase.invoke({
+         title: 'Test title',
+         description: 'test',
+         documentTypeAndNumber: 'DPI-8938399'
+      })).rejects.toBeInstanceOf(ValidationError)
+   })
+
+   it('Should throw an validation error when DPI have lenght higher digits than 8', async () => {
+      jest.spyOn(postRepository, 'createPost').mockResolvedValue(postsMock[0])
+      const createPostUseCase = new CreatePostUseCase(postRepository)
+
+      await expect(createPostUseCase.invoke({
+         title: 'Test title',
+         description: 'test',
+         documentTypeAndNumber: 'DPI-893839900'
       })).rejects.toBeInstanceOf(ValidationError)
    })
 
