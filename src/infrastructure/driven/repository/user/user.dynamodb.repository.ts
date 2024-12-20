@@ -31,7 +31,7 @@ export class UserDynamoDBRepository implements IUserRepository {
         TableName: 'users-dynamo-table',
         KeyConditionExpression: '#documentNumber = :documentNumber and #documentType = :documentType',
         ExpressionAttributeNames: {'#documentNumber': 'documentNumber','#documentType': 'documentType'},
-        ExpressionAttributeValues: {':documentNumber': { S: identificationNumber },':documentType': { S: identificationType }}
+        ExpressionAttributeValues: {':documentNumber': identificationNumber,':documentType': identificationType }
       }
       const data = await dynamoClient.send(new QueryCommand(params));
 
