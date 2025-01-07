@@ -114,4 +114,11 @@ functions:
     events:
       - http:
           path: get-post
-          method: get             
+          method: get
+  get-all-posts:
+    handler: src/handlers/get-all-posts.handler
+    role: GetUsersRole
+    events:
+      - http:
+          path: get-all-posts
+          method: get                     
