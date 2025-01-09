@@ -3,31 +3,34 @@ import { IUserRepository } from '../../infrastructure/driven/repository/user/use
 import { ServiceUnavailableError } from '../../utils/service-unavailable-error'
 import { ValidationError } from '../../utils/validation-error'
 import { AndValidationContext } from '../validations/and-validation-context'
-import { UserIdValidationStrategy } from '../validations/strategies/user-id-validation.strategy'
+import { IdNumberValidationStrategy } from '../validations/strategies/id-number-validation.strategy'
+import { IdTypeValidationStrategy } from '../validations/strategies/id-type-validation.strategy'
 
 export class GetUserByIdUseCase {
-  constructor (private readonly userRepository: IUserRepository) {}
+  constructor(private readonly userRepository: IUserRepository) { }
 
-  async invoke (idNumber: string,idType: string) {
+  async invoke(idNumber: string, idType: string) {
     try {
-      
-       const andValidationContext = new AndValidationContext()
+      const idNumberAndValidationContext = new AndValidationContext()
+      const idTypeAndValidationContext = new AndValidationContext()
 
-           andValidationContext.addStrategy(new UserIdValidationStrategy())
+      idNumberAndValidationContext.addStrategy(new IdNumberValidationStrategy())
+      idTypeAndValidationContext.addStrategy(new IdTypeValidationStrategy())
 
-           const isDataValid = andValidationContext.validate(idNumber)
+      const isIdNumberValid = idNumberAndValidationContext.validate(idNumber)
+      const isIdTypeValid = idTypeAndValidationContext.validate(idType)
 
-           if (!isDataValid) {
-             throw new Error('Must specify required data')
-           }
+      if (!(isIdNumberValid && isIdTypeValid)) {
+        throw new Error('Must specify required data')
+      }
 
       const userFound = await this.userRepository.getUserById(idNumber, idType)
       return userFound
     } catch (error: any) {
+      if (error.message === 'Must specify required data') {
+        throw new ValidationError(error.message)
+      }
 
-            if (error.message === 'Must specify required data') {
-              throw new ValidationError(error.message)
-            }
       if (error.message === Messages.SERVICE_UNAVAILABLE) {
         throw new ServiceUnavailableError(Messages.SERVICE_UNAVAILABLE)
       }

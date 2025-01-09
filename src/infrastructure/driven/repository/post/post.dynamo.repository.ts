@@ -6,7 +6,7 @@ import { IpostRepository } from "./post.repository.interface";
 import { v4 as uuidv4 } from 'uuid';
 
 export class PostDynamoDBRepository implements IpostRepository {
-  async createPost({documentTypeAndNumber,title,description}: {
+  async createPost({ documentTypeAndNumber, title, description }: {
     documentTypeAndNumber: string
     title: string
     description: string
@@ -59,24 +59,24 @@ export class PostDynamoDBRepository implements IpostRepository {
     }
   }
 
-    async GetAllPosts(): Promise<PostModel[]> {
-      try {
-        const postsFound = await dynamoClient.send(
-          new ScanCommand({
-            TableName: "posts-dynamo-table",
-          })
-        );
-  
-        if (!postsFound.Items) {
-          return [];
-        }
-        const posts = postsFound.Items;
-        return posts as unknown as PostModel[];
-      } catch (error) {
-        console.log("getAllposts error: ", error);
-        throw new Error(Messages.SERVICE_UNAVAILABLE);
+  async GetAllPosts(): Promise<PostModel[]> {
+    try {
+      const postsFound = await dynamoClient.send(
+        new ScanCommand({
+          TableName: "posts-dynamo-table",
+        })
+      );
+
+      if (!postsFound.Items) {
+        return [];
       }
+      const posts = postsFound.Items;
+      return posts as unknown as PostModel[];
+    } catch (error) {
+      console.log("getAllposts error: ", error);
+      throw new Error(Messages.SERVICE_UNAVAILABLE);
     }
+  }
 
 
 }

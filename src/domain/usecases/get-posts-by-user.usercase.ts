@@ -3,7 +3,7 @@ import { IpostRepository } from "../../infrastructure/driven/repository/post/pos
 import { ServiceUnavailableError } from "../../utils/service-unavailable-error"
 import { ValidationError } from "../../utils/validation-error"
 import { AndValidationContext } from "../validations/and-validation-context"
-import { UserIdValidationStrategy } from "../validations/strategies/user-id-validation.strategy"
+import { IdNumberValidationStrategy } from "../validations/strategies/id-number-validation.strategy"
 
 export class GetPostsByUser {
 
@@ -13,7 +13,7 @@ export class GetPostsByUser {
 		try {
 			const andValidationContext = new AndValidationContext<string>()
 
-			andValidationContext.addStrategy(new UserIdValidationStrategy())
+			andValidationContext.addStrategy(new IdNumberValidationStrategy())
 			
 			const isValid = andValidationContext.validate(userId)
 

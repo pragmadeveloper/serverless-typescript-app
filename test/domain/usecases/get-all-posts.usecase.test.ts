@@ -1,7 +1,6 @@
-import { Messages } from '../../../src/constants/messages'
 import { PostDynamoDBRepository } from '../../../src/infrastructure/driven/repository/post/post.dynamo.repository'
 import { postsMock } from '../../mocks/post.model.mock'
-import { ValidationError } from '../../../src/utils/validation-error'
+import { GetPostsByUser } from '../../../src/domain/usecases/get-posts-by-user.usercase'
 
 describe('GetPostsUseCase', () => {
   let postRepository: PostDynamoDBRepository

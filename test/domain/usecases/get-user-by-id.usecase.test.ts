@@ -17,16 +17,19 @@ describe('GetUserByIdUseCase', () => {
         expect(userFound).toStrictEqual(usersMock[0])
     })
 
-    it('Should throw an validation error when no send required idNumber and idType', async () => {
-         jest.spyOn(userRepository, 'getUserById').mockResolvedValue(usersMock[0])
+    it('Should throw an validation error when no send required idNumber', async () => {
          const getUserByIdUseCase = new GetUserByIdUseCase(userRepository)
 
          // @ts-ignore
-         await expect(getUserByIdUseCase.invoke({
-            identificationNumber: "test",
-            identificationType: "test"
-         })).rejects.toBeInstanceOf(ValidationError)
+         await expect(getUserByIdUseCase.invoke(undefined, 'test')).rejects.toBeInstanceOf(ValidationError)
     })
+
+    it('Should throw an validation error when no send required idType', async () => {
+        const getUserByIdUseCase = new GetUserByIdUseCase(userRepository)
+
+        // @ts-ignore
+        await expect(getUserByIdUseCase.invoke('test', undefined)).rejects.toBeInstanceOf(ValidationError)
+   })
 
     it('Should throw an service unavailable error when repository throws an uavailable error', async () => {
         jest.spyOn(userRepository, 'getUserById').mockRejectedValue(new Error(Messages.SERVICE_UNAVAILABLE))

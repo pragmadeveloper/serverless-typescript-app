@@ -1,6 +1,6 @@
 import { ValidationStrategy } from "./validation-strategy";
 
-export class NotValidationStrategy<T> implements ValidationStrategy<T> {
+export class NotValidationContext<T> {
   private strategy: ValidationStrategy<T>;
 
   constructor(strategy: ValidationStrategy<T>) {
