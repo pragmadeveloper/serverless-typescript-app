@@ -11,5 +11,6 @@ export interface IpostRepository {
         title: string
         description: string
       }): Promise<PostModel>
+    getAllPosts(): Promise<PostModel[]>
     getPostsByUser(userId: string): Promise<PostModel[]>
 }

@@ -1,4 +1,4 @@
-import { PutCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
+import { PutCommand, QueryCommand, ScanCommand } from "@aws-sdk/lib-dynamodb";
 import { Messages } from "../../../../constants/messages";
 import { PostModel } from "../../../../domain/models/post.model";
 import { dynamoClient } from "../../../../utils/dynamodb-client";
@@ -62,4 +62,24 @@ export class PostDynamoDBRepository implements IpostRepository {
       throw new Error(Messages.SERVICE_UNAVAILABLE);
     }
   }
+
+    async getAllPosts(): Promise<PostModel[]> {
+      try {
+        const postsFound = await dynamoClient.send(
+          new ScanCommand({
+            TableName: "posts-dynamo-table",
+          })
+        );
+  
+        if (!postsFound.Items) {
+          return [];
+        }
+        const posts = postsFound.Items;
+        return posts as unknown as PostModel[];
+      } catch (error) {
+        console.log("getAllPosts error: ", error);
+        throw new Error(Messages.SERVICE_UNAVAILABLE);
+      }
+    }
+  
 }
