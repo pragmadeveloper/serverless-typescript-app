@@ -8,8 +8,7 @@ Given('the API posts is nunning', async () => {
 });
 
 When('I send a GET method request to {string}', async (endpoint) => {
-  console.log('endpoint', endpoint);
-  this.response = await axios.get(`http://localhost:3000${endpoint}`);
+this.response = await axios.get(`http://localhost:3000${endpoint}`);
 });
 
 Then('I should receive a list of posts', () => {

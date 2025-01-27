@@ -10,17 +10,10 @@ const postCreateUseCase = new CreatePostUseCase(postRespository)
 
 export const createPostHttpAdapter = async (_event: APIGatewayProxyEventV2) => {
   try {
-    const {
-      documentTypeAndNumber,
-      title,
-      description
-    } = extractBody(_event)
+    const {documentTypeAndNumber,title,description} = extractBody(_event)
 
-    const postCreated = await postCreateUseCase.invoke({
-      documentTypeAndNumber,
-      title,
-      description
-    })
+    const postCreated = await postCreateUseCase.invoke({documentTypeAndNumber,title,description})
+    
     return postCreated
   } catch (error: any) {
     throw new Error(error.message)
