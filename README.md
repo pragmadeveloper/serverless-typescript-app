@@ -4,7 +4,7 @@ API for a posts application.
 
 ## Compontents diagram
 
-![components-diagram](components-diagram.png)
+![components-diagram](components-diagram.jpg)
 
 ## Database diagram
 
