@@ -5,7 +5,7 @@ import { getAllPostsHttpAdapter } from '../infrastructure/driving/get-all-posts.
 import { Messages } from '../constants/messages'
 import { httpResponses } from '../utils/http-responses'
 
-//test commit
+//test commit 2
 export const handler = async (event: APIGatewayProxyEventV2) => {
   try {
     const postsFound = await getAllPostsHttpAdapter(event)
