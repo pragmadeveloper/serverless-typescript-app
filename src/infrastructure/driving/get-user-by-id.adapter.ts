@@ -7,20 +7,12 @@ const userRepository = new UserDynamoDBRepository()
 const getUserByIdUseCase = new GetUserByIdUseCase(userRepository)
 
 export const getUserByIdHttpAdapter = async (event: APIGatewayProxyEventV2) => {
+  
   try {
-    const {
-      identificationNumber,
-      identificationType
-    } = extractQueryParameters(event)
-
-    const userFound = await getUserByIdUseCase.invoke(
-      identificationNumber!,
-      identificationType!
-    )
-
+    const {identificationNumber,identificationType} = extractQueryParameters(event)
+    const userFound = await getUserByIdUseCase.invoke(identificationNumber!, identificationType!)
     return userFound
   } catch (error: any) {
-    console.log(error.message);
     throw new Error(error.message)
   }
 }

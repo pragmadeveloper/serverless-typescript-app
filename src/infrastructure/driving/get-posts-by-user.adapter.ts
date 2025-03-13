@@ -9,9 +9,7 @@ const getPostsUseCase = new GetPostsByUser(postRespository)
 
 export const getPostsByUserHttpAdapter = async (event: APIGatewayProxyEventV2) => {
   try {
-    const {
-      documentTypeAndNumber
-    } = extractQueryParameters(event)
+    const {documentTypeAndNumber} = extractQueryParameters(event)
     const posts = await getPostsUseCase.invoke(documentTypeAndNumber!)
     return posts
   } catch (error: any) {

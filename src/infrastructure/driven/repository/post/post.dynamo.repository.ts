@@ -6,11 +6,8 @@ import { IpostRepository } from "./post.repository.interface";
 import { v4 as uuidv4 } from 'uuid';
 
 export class PostDynamoDBRepository implements IpostRepository {
-  async createPost({
-    documentTypeAndNumber,
-    title,
-    description
-  }: {
+
+  async createPost({documentTypeAndNumber,title,description}: {
     documentTypeAndNumber: string
     title: string
     description: string
@@ -51,9 +48,7 @@ export class PostDynamoDBRepository implements IpostRepository {
         ExpressionAttributeValues: { ':documentTypeAndNumber': documentTypeAndNumber }
       };
       const Items = await dynamoClient.send(new QueryCommand(params));
-      if (
-        !Items.Items
-      ) {
+      if (!Items.Items) {
         return [];
       }
       return Items.Items as unknown as PostModel[];
@@ -62,7 +57,6 @@ export class PostDynamoDBRepository implements IpostRepository {
       throw new Error(Messages.SERVICE_UNAVAILABLE);
     }
   }
-
     async getAllPosts(): Promise<PostModel[]> {
       try {
         const postsFound = await dynamoClient.send(

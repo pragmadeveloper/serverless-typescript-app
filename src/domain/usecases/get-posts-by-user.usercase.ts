@@ -13,8 +13,7 @@ export class GetPostsByUser {
 		try {
 			const andValidationContext = new AndValidationContext<string>()
 
-			andValidationContext
-				.addStrategy(new UserIdValidationStrategy())
+			andValidationContext.addStrategy(new UserIdValidationStrategy())
 			
 			const isValid = andValidationContext.validate(userId)
 

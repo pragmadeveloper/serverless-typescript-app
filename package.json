@@ -19,6 +19,7 @@
     "aws-lambda": "1.0.7",
     "aws-sdk": "2.1692.0",
     "axios": "1.7.9",
+    "json-2-csv": "^5.5.9",
     "node-cache": "^5.1.2"
   },
   "devDependencies": {

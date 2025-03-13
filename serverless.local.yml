@@ -121,4 +121,11 @@ functions:
     events:
       - http:
           path: get-all-posts
-          method: get                     
+          method: get
+  get-csv-posts:
+    handler: src/handlers/get-csv-posts.handler
+    role: GetUsersRole
+    events:
+      - http:
+          path: get-csv-posts
+          method: get                                  

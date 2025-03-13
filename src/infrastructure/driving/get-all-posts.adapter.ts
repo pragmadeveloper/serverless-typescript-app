@@ -4,7 +4,6 @@ import { PostDynamoDBRepository } from '../driven/repository/post/post.dynamo.re
 import {cache} from "../../../cache.config";
 
 
-
 const postRepository = new PostDynamoDBRepository()
 const getAllPostUseCase = new GetAllPostsUseCase(postRepository)
 
@@ -13,9 +12,9 @@ export const getAllPostsHttpAdapter = async (_event: APIGatewayProxyEventV2) => 
 
     // 1. Intenta obtener los posts de la caché
     const cachedPosts = cache.get('posts');
-     // 2. Si hay posts en la caché, los devuelve
+    
+    // 2. Si hay posts en la caché, los devuelve
     if (cachedPosts) {
-      console.log("Posts obtenidos desde la caché");
       return cachedPosts;
     }
 
@@ -24,7 +23,6 @@ export const getAllPostsHttpAdapter = async (_event: APIGatewayProxyEventV2) => 
 
     // 4. Guarda los posts en la caché
     cache.set("posts", postsFound);
-    console.log("Posts obtenidos desde la base de datos y guardados en caché");
 
     // 5. Devuelve los posts (y stringify para la respuesta HTTP)
     return postsFound
